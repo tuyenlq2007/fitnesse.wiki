@@ -58,3 +58,48 @@ public class test2 {
 		driver.quit();
 	}
 }
+
+
+
+package temp;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+
+public class test2 {
+	//Java: Try/Catch Statements: While exception is caught, repeat try statements?
+	//Java: List locator       
+	public static void main(final String[] args) throws InterruptedException,
+			IOException {
+		WebDriver driver = new RemoteWebDriver(new URL(
+				"http://localhost:4444/wd/hub"), DesiredCapabilities.firefox());
+		List<String> xpaths = new ArrayList<String>(Arrays.asList("//input[contains(@id,'lst-ib1')]", "//input[contains(@id,'lst-ib')]"));
+		int i = 0;
+		
+		driver.get("http://www.google.com/ncr");		
+		while (i < xpaths.size()) {
+			try {
+							
+				WebElement element = driver.findElement(By
+						.xpath(xpaths.get(i)));
+				element.sendKeys("abc");
+				element.submit();				
+				i=xpaths.size();
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				System.out.println(i);
+				i++;
+			} 
+		}
+		driver.quit();
+	}
+}
