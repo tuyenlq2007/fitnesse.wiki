@@ -1,0 +1,302 @@
+
+
+###############################################################################################
+# SinglePage.properties
+#
+
+# Logon page title part
+# 
+# If property is absent or empty, then logon page is detected by empty title and presence of
+# username field. Otherwise logon page is detected bu precense of property value in page title.
+
+rental.email.field = xpath=>//*[id='abc'];name=>e_mail150
+rental.state.field = name=>state1000;name=>state1000
+
+rental.state = xpath=>//*[@id='dvitm210']/select;xpath=>//*[@id='dvitm210']/select
+rental.smoke.no = xpath=>//*[@id='dvitm168']/div/input[2];xpath=>//*[@id='dvitm168']/div/input[2]
+###############################################################################################
+package com.selenium.page;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.Select;
+
+import com.selenium.api.PageApi;
+import com.selenium.api.SeleniumSession;
+import com.setup.SetUpInfo;
+
+public class SinglePage extends PageApi {
+	final WebDriver driver = SeleniumSession.getInstance().getDriver();
+
+	public SinglePage() {
+		super();
+		getProperties(SetUpInfo.getSetup().getPage());
+		// TODO Auto-generated constructor stub
+	}
+
+	public boolean setWebText(final String locator, final String sValue)
+			throws InterruptedException {
+		// TODO Auto-generated method stub
+		// setValue(locator, sValue);
+		String[] locators = m_pro.getProperty(locator).split(";");
+
+		int i = 0;
+		while (i < locators.length) {
+			try {
+				driver.findElement(
+						createElementLocator(locators[i].substring(0,
+								locators[i].indexOf("=>")), locators[i]
+								.substring(locators[i].lastIndexOf("=>") + 2)))
+						.sendKeys(sValue);
+				i = locators.length;
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				i++;
+			}
+		}
+
+		/*
+		 * driver.findElement( createElementLocator(resolveLocator(locator),
+		 * m_pro.getProperty(locator))).sendKeys(sValue);
+		 */
+
+		return true;
+	}
+
+	public void navigate(final String sValue) {
+		// TODO Auto-generated method stub
+		// navigateToURL(sValue);
+		driver.get(sValue);
+
+	}
+
+	public String getWebValue(final String locator) throws InterruptedException {
+		String sValue = "";
+		String[] locators = m_pro.getProperty(locator).split(";");
+		int i = 0;
+		while (i < locators.length) {
+			try {
+				sValue = driver.findElement(
+						createElementLocator(locators[i].substring(0,
+								locators[i].indexOf("=>")), locators[i]
+								.substring(locators[i].lastIndexOf("=>") + 2)))
+						.getAttribute("value");
+				i = locators.length;
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				i++;
+			}
+		}
+		return sValue;
+		/*
+		 * return driver.findElement(
+		 * createElementLocator(resolveLocator(locator),
+		 * m_pro.getProperty(locator))).getAttribute("value");
+		 */
+	}
+
+	public void closePage() {
+		// TODO Auto-generated method stub
+		SeleniumSession.getInstance().closeWebdriver();
+	}
+
+	public void slectDropDownByValue(final String objectName,
+			final String sValue) throws InterruptedException {
+		// TODO Auto-generated method stub
+		// driver.findElement(createElementLocator(resolveLocator(objectName),
+		// m_pro.getProperty(objectName))).sendKeys(sValue);
+
+		String[] locators = m_pro.getProperty(objectName).split(";");
+		int i = 0;
+		while (i < locators.length) {
+			try {
+				Select select = new Select(
+						driver.findElement(createElementLocator(locators[i]
+								.substring(0, locators[i].indexOf("=>")),
+								locators[i].substring(locators[i]
+										.lastIndexOf("=>") + 2))));
+				select.selectByVisibleText(sValue);
+				i = locators.length;
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				i++;
+			}
+		}
+
+		/*
+		 * Select select = new Select( driver.findElement(createElementLocator(
+		 * resolveLocator(objectName), m_pro.getProperty(objectName))));
+		 * select.selectByVisibleText(sValue);
+		 */
+	}
+
+	public void selectOption(final String objectName) throws InterruptedException {
+		// TODO Auto-generated method stub
+		String[] locators = m_pro.getProperty(objectName).split(";");
+
+		int i = 0;
+		while (i < locators.length) {
+			try {
+				driver.findElement(
+						createElementLocator(locators[i].substring(0,
+								locators[i].indexOf("=>")), locators[i]
+								.substring(locators[i].lastIndexOf("=>") + 2)))
+						.click();
+				i = locators.length;
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				i++;
+			}
+		}
+
+		/*
+		 * driver.findElement( createElementLocator(resolveLocator(objectName),
+		 * m_pro.getProperty(objectName))).click();
+		 */
+	}
+
+}
+
+###############################################################################################
+/ SuitVerifyOrder
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import       |
+|com.setup    |
+|com.page     |
+|com.dofixture|
+
+|script          |!-FillSetUpInfo-!                                 |
+|fillPage        |!-SinglePage-!                                    |
+|fillRemoteServer|!-http://127.0.0.1:4444/wd/hub-!                  |
+|fillBrowser     |!-Chrome-!                                        |
+|fillURL         |!-https://www.elbowspace.com/FRHformexample5.htm-!|
+|fillUserName    |!-cboeuser-!                                      |
+|fillPassWord    |!-12345678-!                                      |
+
+|script      |!-FillSetUpInfo-!                                                                                                                 |
+|fillProperty|!-SinglePage.properties-!||rental.email.field||!-xpath=>//*[id='abc'];name=>e_mail150-!                                           |
+|fillProperty|!-SinglePage.properties-!||rental.state.field||!-name=>state1000;name=>state1000-!                                                |
+|fillProperty|!-SinglePage.properties-!||rental.smoke.no   ||!-xpath=>//*[@id='dvitm168']/div/input[2];xpath=>//*[@id='dvitm168']/div/input[2]-!|
+
+|script     |!-TestSuitOrder-!             |
+|setTestCase|!-TestVerifyCancelOrder-!  ||x|
+|setTestCase|!-TestVerifyFilledOrder-!  ||v|
+|setTestCase|!-TestRepeatOrder-!        ||v|
+|setTestCase|!-TestRepeatOrderNext-!    ||v|
+|setTestCase|!-TestRepeatOrderNextNext-!||v|
+|setTestCase|!-TestRepeatOrderTwo-!     ||v|
+|setTestCase|!-TestRepeatOrderThree-!   ||v|
+|setTestCase|!-TestRepeatOrderFor-!     ||v|
+|setTestCase|!-TestRepeatCancelOrder-!  ||v|
+
+
+
+|!-Query:SelectTestCase-!   |
+|Name                       |
+|!-TestVerifyFilledOrder-!  |
+|!-TestRepeatOrder-!        |
+|!-TestRepeatOrderNext-!    |
+|!-TestRepeatOrderNextNext-!|
+|!-TestRepeatOrderTwo-!     |
+|!-TestRepeatOrderThree-!   |
+|!-TestRepeatOrderFor-!     |
+|!-TestRepeatCancelOrder-!  |
+
+
+|script  |!-FixtureFillPage-!                               |
+|navigate|!-https://www.elbowspace.com/FRHformexample5.htm-!|
+
+###############################################################################################
+/ TestVerifyCancelOrder 
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+|import  |
+|com.page|
+
+
+|script|!-FixtureFillPage-!|
+|setFlag                   |
+
+|script         |!-FixtureFillPage-!      |
+|setTestCaseName|!-TestVerifyCancelOrder-!|
+
+|script    |!-FixtureFillPage-!                      |
+|setWebText|!-rental.email.field-!||!-tuyenlq@yahoo-!|
+
+|script              |!-FixtureFillPage-!                |
+|slectDropDownByValue|!-rental.state.field-!||!-Florida-!|
+
+|script      |!-FixtureFillPage-! |
+|selectOption|!-rental.smoke.no-!||
+
+
+|!-Query:FixtureSelectDb-!|!-SELECT Name FROM TEST-!|
+|Col1                                               |
+|Hello                                              |
+|Hello                                              |
+|Hello                                              |
+|Hello                                              |
+|Hello1                                             |
+|Hello2                                             |
+
+
+|!-Query:FixtureSelectDb-!|!-SELECT LASTNAME, FIRSTNAME FROM Persons-!|
+|Col1                     |Col2                                       |
+|abc                      |cdf                                        |
+|abc                      |cdf                                        |
+
+###############################################################################################
+/ TestVerifyFilledOrder
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import  |
+|com.page|
+
+|script|!-FixtureFillPage-!|
+|setFlag                   |
+
+|script    |!-FixtureFillPage-!                               |
+|setWebText|!-rental.email.field-!||!-tuyenlq@gmail.com-!|
+
+
+|Query:!-FixtureSelectRentalPage-!|
+|EMAIL                 |STATE     |
+|!-tuyenlq-!           |HAWAII    |
+|!-tuyenlq@yahoo-!     |HAWAII    |
+
+###############################################################################################
+/ TestRepeatOrder
+ 
+!contents -R2 -g -p -f -h
+!define y {!-tuyenlq2007-!}
+
+!include TestRepeat
+
+###############################################################################################
+/ TestRepeat
+ 
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import  |
+|com.page|
+
+
+|script|!-FixtureFillPage-!|
+|setFlag                   |
+
+|script    |!-FixtureFillPage-!         |
+|setWebText|!-rental.email.field-!||    |
+|setWebText|!-rental.email.field-!||${y}|
+
+ 
+###############################################################################################
