@@ -38,15 +38,13 @@ public class SinglePage extends PageApi {
 		// TODO Auto-generated method stub
 		// setValue(locator, sValue);
 		String[] locators = m_pro.getProperty(locator).split(";");
-
+		
 		int i = 0;
 		while (i < locators.length) {
 			try {
-				driver.findElement(
-						createElementLocator(locators[i].substring(0,
-								locators[i].indexOf("=>")), locators[i]
-								.substring(locators[i].lastIndexOf("=>") + 2)))
-						.sendKeys(sValue);
+				WebElement element = driver.findElement(createElementLocator(locators[i].substring(0, locators[i].indexOf("=>")), locators[i].substring(locators[i].lastIndexOf("=>") + 2)));
+				element.clear();
+				element.sendKeys(sValue);
 				i = locators.length;
 			} catch (Exception e) { // or your specific exception
 				Thread.sleep(1000);
