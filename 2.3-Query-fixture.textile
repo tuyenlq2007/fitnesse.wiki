@@ -1,0 +1,133 @@
+package com.page;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
+import com.selenium.page.SinglePage;
+
+public class FixtureSelectRentalPage {
+	private final List<List<List<String>>> rentApp;
+	final String EMAIL = "rental.email.field";
+	final String STATE = "rental.state.field";
+	final String URL_BASE = "rental.urlBase";
+	final SinglePage appPage;
+	
+	public FixtureSelectRentalPage(String sEmail, String sState) throws InterruptedException {
+		appPage = new SinglePage();
+		rentApp = new ArrayList<List<List<String>>>();
+
+		final List<String> cols = new ArrayList<String>(Arrays.asList("EMAIL",
+				"STATE"));
+
+		rentApp.add(Arrays.asList(Arrays.asList(cols.get(0), appPage.getWebValue(sEmail)),
+				Arrays.asList(cols.get(1), appPage.getWebValue(sState))));
+
+	}
+
+	public FixtureSelectRentalPage() throws InterruptedException {
+		appPage = new SinglePage();
+		rentApp = new ArrayList<List<List<String>>>();
+
+		final List<String> cols = new ArrayList<String>(Arrays.asList("EMAIL",
+				"STATE"));
+
+		rentApp.add(Arrays.asList(Arrays.asList(cols.get(0), "tuyenlq"),
+				Arrays.asList(cols.get(1), "HAWAI")));
+
+		rentApp.add(Arrays.asList(Arrays.asList(cols.get(0), appPage.getWebValue(EMAIL)),
+				Arrays.asList(cols.get(1), appPage.getWebValue(STATE))));
+
+	}
+
+	public List<List<List<String>>> query() {
+		return rentApp;
+	}
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+#####################################################################
+/ SuiteSetUp
+ 
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import       |
+|com.setup    |
+|com.page     |
+|com.dofixture|
+
+|script          |!-FillSetUpInfo-!                                 |
+|fillPage        |!-SinglePage-!                                    |
+|fillRemoteServer|!-http://127.0.0.1:4444/wd/hub-!                  |
+|fillBrowser     |!-Chrome-!                                        |
+|fillURL         |!-https://www.elbowspace.com/FRHformexample5.htm-!|
+|fillUserName    |!-cboeuser-!                                      |
+|fillPassWord    |!-12345678-!                                      |
+
+|script      |!-FillSetUpInfo-!                                                                                                                 |
+|fillProperty|!-SinglePage.properties-!||rental.email.field||!-xpath=>//*[id='abc'];name=>e_mail150-!                                           |
+|fillProperty|!-SinglePage.properties-!||rental.state.field||!-name=>state1000;name=>state1000-!                                                |
+|fillProperty|!-SinglePage.properties-!||rental.smoke.no   ||!-xpath=>//*[@id='dvitm168']/div/input[2];xpath=>//*[@id='dvitm168']/div/input[2]-!|
+
+|script     |!-TestSuitOrder-!             |
+|setTestCase|!-TestVerifyCancelOrder-!  ||x|
+|setTestCase|!-TestVerifyFilledOrder-!  ||v|
+|setTestCase|!-TestRepeatOrder-!        ||v|
+|setTestCase|!-TestRepeatOrderNext-!    ||v|
+|setTestCase|!-TestRepeatOrderNextNext-!||v|
+|setTestCase|!-TestRepeatOrderTwo-!     ||v|
+|setTestCase|!-TestRepeatOrderThree-!   ||v|
+|setTestCase|!-TestRepeatOrderFor-!     ||v|
+|setTestCase|!-TestRepeatCancelOrder-!  ||v|
+
+
+
+|!-Query:SelectTestCase-!   |
+|Name                       |
+|!-TestVerifyFilledOrder-!  |
+|!-TestRepeatOrder-!        |
+|!-TestRepeatOrderNext-!    |
+|!-TestRepeatOrderNextNext-!|
+|!-TestRepeatOrderTwo-!     |
+|!-TestRepeatOrderThree-!   |
+|!-TestRepeatOrderFor-!     |
+|!-TestRepeatCancelOrder-!  |
+
+
+|script  |!-FixtureFillPage-!                               |
+|navigate|!-https://www.elbowspace.com/FRHformexample5.htm-!|
+
+#######################################################################
+
+/ TestVerifyFilledOrder
+
+!define TEST_SYSTEM {slim}
+!path FitNesseRoot\bin\*jar
+!path FitNesseRoot\lib\*jar
+
+|import  |
+|com.page|
+
+|script|!-FixtureFillPage-!|
+|setFlag                   |
+
+|script    |!-FixtureFillPage-!                          |
+|setWebText|!-rental.email.field-!||!-tuyenlq@gmail.com-!|
+
+
+|Query:!-FixtureSelectRentalPage-!|rental.email.field|rental.state.field|
+|EMAIL                            |STATE                                |
+|!-tuyenlq@gmail.com-!            |HAWAII                               |
