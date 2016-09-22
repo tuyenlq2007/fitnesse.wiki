@@ -21,3 +21,40 @@ public class Test {
 		}
 	}
 }
+
+
+package temp;
+
+import java.io.IOException;
+import java.net.URL;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.remote.DesiredCapabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+
+public class test2 {
+	//Java: Try/Catch Statements: While exception is caught, repeat try statements?
+	public static void main(final String[] args) throws InterruptedException,
+			IOException {
+		WebDriver driver = new RemoteWebDriver(new URL(
+				"http://localhost:4444/wd/hub"), DesiredCapabilities.firefox());
+		int i = 1;
+		while (i < 10) {
+			try {
+				driver.get("http://www.google.com/ncr");				
+				WebElement element = driver.findElement(By
+						.xpath("//input[contains(@id,'lst-ib1')]"));
+				element.sendKeys("abc");
+				element.submit();				
+				i = 10;
+			} catch (Exception e) { // or your specific exception
+				Thread.sleep(1000);
+				System.out.println(i);
+				i++;
+			} 
+		}
+		driver.quit();
+	}
+}
