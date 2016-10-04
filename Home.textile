@@ -17,7 +17,7 @@ http://localhost:8090/FrontPage.SuitVerifyOrder?responder=suite&runTestsMatching
 
 
 Code
-
+<pre><code>
 #
 # LogonRedars page properties
 # 
@@ -1346,3 +1346,5 @@ SuiteTearDown
 
 |script|!-FixtureFillPage-!|
 |closePage                 |
+
+</pre></code>
