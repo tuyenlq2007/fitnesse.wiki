@@ -1,3 +1,5 @@
+<pre><code>
+
 package com.page;
 
 import java.util.ArrayList;
@@ -131,3 +133,5 @@ public class FixtureSelectRentalPage {
 |Query:!-FixtureSelectRentalPage-!|rental.email.field|rental.state.field|
 |EMAIL                            |STATE                                |
 |!-tuyenlq@gmail.com-!            |HAWAII                               |
+
+</pre></code>
